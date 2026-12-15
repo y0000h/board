@@ -32,6 +32,17 @@
   border-radius: var(--radius-card);
 }
 
+/* 불러오기 실패 */
+.error {
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  font-weight: 500;
+  color: var(--color-error);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-error);
+  border-radius: var(--radius-card);
+}
+
 .list {
   list-style: none;
   margin: 0;

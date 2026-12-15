@@ -17,11 +17,16 @@ export default function Guestbook() {
   // 다시 불러오는 동안에는 지금 목록을 그대로 보여 준다 (깜빡임 방지)
   useEffect(() => {
     let ignore = false; // 화면이 사라진 뒤 도착한 응답은 버린다
-    fetchPosts().then((data) => {
-      if (ignore) return;
-      setPosts(data);
-      setLoadState("ready");
-    });
+    fetchPosts()
+      .then((data) => {
+        if (ignore) return;
+        setPosts(data);
+        setLoadState("ready");
+      })
+      .catch(() => {
+        // 인터넷이 끊기거나 Supabase 가 답하지 않으면 화면이 깨지지 않게 안내만 한다
+        if (!ignore) setLoadState("error");
+      });
     return () => {
       ignore = true;
     };
