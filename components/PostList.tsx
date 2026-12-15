@@ -2,38 +2,60 @@ import type { Post } from "@/lib/posts";
 import { formatTime } from "@/lib/formatTime";
 import styles from "./PostList.module.css";
 
+// 목록 불러오기 상태
+export type LoadState = "loading" | "ready";
+
 type Props = {
   posts: Post[];
+  loadState: LoadState;
   newestIsNew?: boolean; // true 면 맨 위 카드가 톡 떨어지며 나타난다
 };
 
 // 글 목록: 받은 순서 그대로 카드로 보여 준다 (최신순 정렬은 Supabase 가 한다)
-export default function PostList({ posts, newestIsNew = false }: Props) {
+export default function PostList({ posts, loadState, newestIsNew = false }: Props) {
+  const ready = loadState === "ready";
+
   return (
-    <section className={styles.section} aria-labelledby="post-list-title">
+    <section className={styles.section} aria-labelledby="post-list-title" aria-busy={!ready}>
       <h2 id="post-list-title" className={styles.heading}>
-        남긴 한마디 <span className={styles.count}>{posts.length}개</span>
+        남긴 한마디 {ready && <span className={styles.count}>{posts.length}개</span>}
       </h2>
 
-      <ul className={styles.list}>
-        {posts.map((post, index) => (
-          <li
-            key={post.id}
-            className={newestIsNew && index === 0 ? `${styles.card} ${styles.new}` : styles.card}
-          >
-            <div className={styles.meta}>
-              <span className={styles.name}>
-                <span className={styles.dot} aria-hidden="true" />
-                {post.name}
-              </span>
-              <time className={styles.time} dateTime={post.created_at}>
-                {formatTime(post.created_at)}
-              </time>
-            </div>
-            <p className={styles.message}>{post.message}</p>
-          </li>
-        ))}
-      </ul>
+      {loadState === "loading" && (
+        <p className={styles.notice} role="status">
+          글을 불러오는 중이에요…
+        </p>
+      )}
+
+      {ready && posts.length === 0 && (
+        <p className={styles.empty}>
+          아직 아무도 안 남겼어요.
+          <br />
+          첫 번째 한마디를 남겨 볼까요? 🙌
+        </p>
+      )}
+
+      {ready && posts.length > 0 && (
+        <ul className={styles.list}>
+          {posts.map((post, index) => (
+            <li
+              key={post.id}
+              className={newestIsNew && index === 0 ? `${styles.card} ${styles.new}` : styles.card}
+            >
+              <div className={styles.meta}>
+                <span className={styles.name}>
+                  <span className={styles.dot} aria-hidden="true" />
+                  {post.name}
+                </span>
+                <time className={styles.time} dateTime={post.created_at}>
+                  {formatTime(post.created_at)}
+                </time>
+              </div>
+              <p className={styles.message}>{post.message}</p>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

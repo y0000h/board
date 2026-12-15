@@ -4,19 +4,23 @@ import { useEffect, useState } from "react";
 import type { Post } from "@/lib/posts";
 import { createPost, fetchPosts } from "@/lib/postsApi";
 import PostForm from "./PostForm";
-import PostList from "./PostList";
+import PostList, { type LoadState } from "./PostList";
 
 // 방명록 본체: 브라우저에서 Supabase 로 글을 읽고 쓴다
 export default function Guestbook() {
   const [posts, setPosts] = useState<Post[]>([]);
+  const [loadState, setLoadState] = useState<LoadState>("loading");
   const [reloadKey, setReloadKey] = useState(0); // 값이 바뀌면 목록을 다시 불러온다
   const [justPosted, setJustPosted] = useState(false); // 방금 내가 남겼는지 (새 카드 움직임용)
 
   // GET: 최신순 목록 불러오기
+  // 다시 불러오는 동안에는 지금 목록을 그대로 보여 준다 (깜빡임 방지)
   useEffect(() => {
     let ignore = false; // 화면이 사라진 뒤 도착한 응답은 버린다
     fetchPosts().then((data) => {
-      if (!ignore) setPosts(data);
+      if (ignore) return;
+      setPosts(data);
+      setLoadState("ready");
     });
     return () => {
       ignore = true;
@@ -33,7 +37,7 @@ export default function Guestbook() {
   return (
     <>
       <PostForm onPost={handlePost} />
-      <PostList posts={posts} newestIsNew={justPosted} />
+      <PostList posts={posts} loadState={loadState} newestIsNew={justPosted} />
     </>
   );
 }
