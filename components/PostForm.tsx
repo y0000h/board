@@ -4,14 +4,27 @@ import { useState, type FormEvent } from "react";
 import { MESSAGE_MAX, NAME_MAX } from "@/lib/posts";
 import styles from "./PostForm.module.css";
 
+type Props = {
+  // 저장을 맡는 함수. 실패하면 오류를 던진다.
+  onPost: (name: string, message: string) => Promise<void>;
+};
+
 // 이름과 한마디를 쓰는 상자
-// 지금(묶음 1)은 모양만 있다. 저장은 묶음 2에서 연결한다.
-export default function PostForm() {
+export default function PostForm({ onPost }: Props) {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); // 아직 저장하지 않는다 (묶음 2)
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    try {
+      // 앞뒤 공백을 빼고 보낸다
+      await onPost(name.trim(), message.trim());
+      // 성공하면 입력 칸을 비운다
+      setName("");
+      setMessage("");
+    } catch {
+      // 실패하면 입력한 글을 그대로 둔다 (안내 문구는 묶음 3에서)
+    }
   }
 
   return (

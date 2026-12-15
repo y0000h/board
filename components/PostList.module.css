@@ -40,6 +40,11 @@
   animation: wobble var(--duration-jelly) var(--ease-jelly);
 }
 
+/* 방금 남긴 글: 위에서 톡 떨어지며 자리 잡기 */
+.new {
+  animation: pour-in var(--duration-jelly) var(--ease-jelly);
+}
+
 .meta {
   display: flex;
   align-items: center;
