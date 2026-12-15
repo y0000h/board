@@ -1,0 +1,102 @@
+.form {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-pop);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--text-name);
+}
+
+.counter {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background: var(--color-field);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-input);
+  transition:
+    border-color var(--duration-quick),
+    box-shadow var(--duration-quick);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 반질반질한 노랑 알약 버튼 */
+.button {
+  min-height: 48px;
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-display);
+  font-size: var(--text-name);
+  color: var(--color-text);
+  background-color: var(--color-primary);
+  background-image: var(--gloss);
+  border: var(--border-width) solid var(--color-primary-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-pop);
+  cursor: pointer;
+  transition:
+    transform var(--duration-quick),
+    box-shadow var(--duration-quick),
+    background-color var(--duration-quick);
+}
+
+.button:hover {
+  background-color: var(--color-primary-strong);
+}
+
+/* 누르면 4px 쑥 들어간다 */
+.button:active {
+  transform: translateY(4px);
+  box-shadow: var(--shadow-pop-pressed);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-pop), var(--focus-ring);
+}
