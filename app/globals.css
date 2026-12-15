@@ -17,6 +17,7 @@
   --color-error: #c8412b;
   --color-success: #3e9a68;
   --color-field: #ffffff;
+  --color-backdrop: rgba(59, 42, 26, 0.45);
 
   /* 2. 글꼴 (글꼴 파일은 app/layout.tsx 에서 불러온다) */
   --font-display: var(--font-jua), sans-serif;
@@ -112,6 +113,31 @@ p {
   }
   100% {
     transform: none;
+  }
+}
+
+/* 알림창: 작게 시작해 통통 튀며 커지기 */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 알림창 뒤 배경: 스르르 어두워지기 */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 

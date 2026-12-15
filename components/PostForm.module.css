@@ -68,9 +68,10 @@
   border-color: var(--color-error);
 }
 
-.errorText {
-  font-size: var(--text-small);
+/* 남은 글자 수가 넘었을 때 */
+.over {
   color: var(--color-error);
+  font-weight: 500;
 }
 
 .actions {
@@ -96,44 +97,4 @@
 .failed {
   color: var(--color-error);
   font-weight: 500;
-}
-
-/* 반질반질한 노랑 알약 버튼 */
-.button {
-  min-height: 48px;
-  padding: var(--space-3) var(--space-6);
-  font-family: var(--font-display);
-  font-size: var(--text-name);
-  color: var(--color-text);
-  background-color: var(--color-primary);
-  background-image: var(--gloss);
-  border: var(--border-width) solid var(--color-primary-strong);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-pop);
-  cursor: pointer;
-  transition:
-    transform var(--duration-quick),
-    box-shadow var(--duration-quick),
-    background-color var(--duration-quick);
-}
-
-.button:hover:not(:disabled) {
-  background-color: var(--color-primary-strong);
-}
-
-/* 누르면 4px 쑥 들어간다 */
-.button:active:not(:disabled) {
-  transform: translateY(4px);
-  box-shadow: var(--shadow-pop-pressed);
-}
-
-/* 누를 수 없을 때: 흐리게 */
-.button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.button:focus-visible {
-  outline: none;
-  box-shadow: var(--shadow-pop), var(--focus-ring);
 }

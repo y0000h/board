@@ -10,17 +10,20 @@ export type Post = {
 export const NAME_MAX = 20;
 export const MESSAGE_MAX = 200;
 
-// 입력 검사: 문제가 있으면 이유를, 없으면 null 을 돌려준다
+// 입력 검사: 문제가 있으면 "무엇이 문제고 어떻게 고치는지"를, 없으면 null 을 돌려준다
+// (앞뒤 공백을 뺀 길이로 센다 — 저장할 때도 공백을 빼고 보내기 때문)
 export function validateName(name: string): string | null {
   const value = name.trim();
-  if (!value) return "이름을 적어 줘. 띄어쓰기만으로는 안 돼요.";
-  if (value.length > NAME_MAX) return `이름은 ${NAME_MAX}자까지 쓸 수 있어요.`;
+  if (!value) return "이름이 비어 있어요. 누가 남겼는지 알 수 있게 적어 줘! (띄어쓰기만으로는 안 돼요)";
+  if (value.length > NAME_MAX)
+    return `이름은 ${NAME_MAX}자까지예요. 지금 ${value.length}자라서 ${value.length - NAME_MAX}자만 줄여 줘.`;
   return null;
 }
 
 export function validateMessage(message: string): string | null {
   const value = message.trim();
-  if (!value) return "한마디를 적어 줘. 띄어쓰기만으로는 안 돼요.";
-  if (value.length > MESSAGE_MAX) return `한마디는 ${MESSAGE_MAX}자까지 쓸 수 있어요.`;
+  if (!value) return "한마디가 비어 있어요. 한 줄이라도 좋으니 적어 줘! (띄어쓰기만으로는 안 돼요)";
+  if (value.length > MESSAGE_MAX)
+    return `한마디는 ${MESSAGE_MAX}자까지예요. 지금 ${value.length}자라서 ${value.length - MESSAGE_MAX}자만 줄여 줘.`;
   return null;
 }
