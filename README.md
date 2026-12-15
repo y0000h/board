@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI 우리반 방명록 ✏️🥛
 
-## Getting Started
+우리 반 전원이 이름과 한마디를 남기는 한 페이지짜리 방명록.
+Next.js + Supabase(브라우저에서 `supabase-js` 로 직접 읽고 쓰기).
 
-First, run the development server:
+- 무엇을 만드는지: [SPEC.md](SPEC.md)
+- 만든 순서: [PLAN.md](PLAN.md)
+- 디자인 토큰: [DESIGN.md](DESIGN.md)
+- 배포 전 검토 기록: [REVIEW.md](REVIEW.md)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 내 컴퓨터에서 켜기
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. `.env.local` 파일에 열쇠 두 개를 넣는다 (값은 Supabase 대시보드 › Project Settings › API 에 있다).
+   이 파일은 깃에 올라가지 않는다.
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=...
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+   ```
+2. `npm install`
+3. `npm run dev` → http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 검사
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 명령 | 하는 일 |
+|------|---------|
+| `npm run lint` | 코드 규칙 검사 |
+| `npm run build` | 배포용으로 만들어 보기 |
+| `npm run check:db` | 공개 열쇠로 Supabase 규칙(글자 수, 고치기·지우기 금지)이 잘 막는지 시험. 표에 글을 남기지 않음 |
 
-## Learn More
+## 데이터베이스
 
-To learn more about Next.js, take a look at the following resources:
+`posts` 표를 만든 SQL: [supabase/migrations/20261215000000_create_posts.sql](supabase/migrations/20261215000000_create_posts.sql)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Vercel 배포할 때
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Vercel 프로젝트 › Settings › Environment Variables 에 `NEXT_PUBLIC_SUPABASE_URL`,
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY` 두 개를 넣는다. 넣지 않으면 빌드가 일부러 실패하며 안내 문구가 나온다.
+- 배포 뒤 주소에서 글을 하나 남기고 새로고침해서 남아 있는지 확인한다.
