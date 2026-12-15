@@ -88,6 +88,16 @@
   color: var(--color-text-muted);
 }
 
+.sent {
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.failed {
+  color: var(--color-error);
+  font-weight: 500;
+}
+
 /* 반질반질한 노랑 알약 버튼 */
 .button {
   min-height: 48px;

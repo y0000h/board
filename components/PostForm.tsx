@@ -16,6 +16,8 @@ export default function PostForm({ onPost }: Props) {
   // 칸을 한 번이라도 건드렸는지 (건드린 뒤에만 이유를 보여 준다)
   const [touchedName, setTouchedName] = useState(false);
   const [touchedMessage, setTouchedMessage] = useState(false);
+  // 마지막으로 보낸 결과: 아직 안 보냄 / 성공 / 실패
+  const [result, setResult] = useState<"none" | "sent" | "failed">("none");
 
   const nameError = validateName(name);
   const messageError = validateMessage(message);
@@ -35,9 +37,24 @@ export default function PostForm({ onPost }: Props) {
       setMessage("");
       setTouchedName(false);
       setTouchedMessage(false);
+      setResult("sent");
     } catch {
-      // 실패하면 입력한 글을 그대로 둔다
+      // 실패하면 입력한 글을 그대로 두고 안내만 한다
+      setResult("failed");
     }
+  }
+
+  // 버튼 옆 문구: 실패 안내 > 성공 안내 > 버튼이 안 눌리는 이유
+  let statusText = "";
+  let statusClass = styles.hint;
+  if (result === "failed") {
+    statusText = "앗, 저장이 안 됐어요. 다시 눌러 주세요.";
+    statusClass = `${styles.hint} ${styles.failed}`;
+  } else if (result === "sent") {
+    statusText = "남겼어요! 목록 맨 위를 봐 줘";
+    statusClass = `${styles.hint} ${styles.sent}`;
+  } else if (!canSubmit) {
+    statusText = "이름과 한마디를 모두 써야 버튼이 눌려요";
   }
 
   return (
@@ -59,6 +76,7 @@ export default function PostForm({ onPost }: Props) {
           onChange={(e) => {
             setName(e.target.value);
             setTouchedName(true);
+            setResult("none");
           }}
           onBlur={() => setTouchedName(true)}
           aria-invalid={showNameError}
@@ -92,6 +110,7 @@ export default function PostForm({ onPost }: Props) {
           onChange={(e) => {
             setMessage(e.target.value);
             setTouchedMessage(true);
+            setResult("none");
           }}
           onBlur={() => setTouchedMessage(true)}
           aria-invalid={showMessageError}
@@ -105,7 +124,9 @@ export default function PostForm({ onPost }: Props) {
       </div>
 
       <div className={styles.actions}>
-        <p className={styles.hint}>{canSubmit ? "" : "이름과 한마디를 모두 써야 버튼이 눌려요"}</p>
+        <p className={statusClass} aria-live="polite">
+          {statusText}
+        </p>
         <button type="submit" className={styles.button} disabled={!canSubmit}>
           남기기
         </button>
