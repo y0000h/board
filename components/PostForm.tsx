@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { MESSAGE_MAX, NAME_MAX, validateMessage, validateName } from "@/lib/posts";
 import styles from "./PostForm.module.css";
 
@@ -18,17 +18,22 @@ export default function PostForm({ onPost }: Props) {
   const [touchedMessage, setTouchedMessage] = useState(false);
   // 마지막으로 보낸 결과: 아직 안 보냄 / 성공 / 실패
   const [result, setResult] = useState<"none" | "sent" | "failed">("none");
+  // 보내는 중인지: 화면 표시용(state) + 빠른 두 번째 클릭을 바로 막는 용(ref)
+  const [sending, setSending] = useState(false);
+  const sendingRef = useRef(false);
 
   const nameError = validateName(name);
   const messageError = validateMessage(message);
-  const canSubmit = !nameError && !messageError;
+  const canSubmit = !nameError && !messageError && !sending;
 
   const showNameError = touchedName && nameError !== null;
   const showMessageError = touchedMessage && messageError !== null;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!canSubmit) return;
+    if (!canSubmit || sendingRef.current) return; // 이미 보내는 중이면 무시
+    sendingRef.current = true;
+    setSending(true);
     try {
       // 앞뒤 공백을 빼고 보낸다
       await onPost(name.trim(), message.trim());
@@ -41,6 +46,9 @@ export default function PostForm({ onPost }: Props) {
     } catch {
       // 실패하면 입력한 글을 그대로 두고 안내만 한다
       setResult("failed");
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
     }
   }
 
@@ -53,7 +61,7 @@ export default function PostForm({ onPost }: Props) {
   } else if (result === "sent") {
     statusText = "남겼어요! 목록 맨 위를 봐 줘";
     statusClass = `${styles.hint} ${styles.sent}`;
-  } else if (!canSubmit) {
+  } else if (!sending && !canSubmit) {
     statusText = "이름과 한마디를 모두 써야 버튼이 눌려요";
   }
 
@@ -73,6 +81,7 @@ export default function PostForm({ onPost }: Props) {
           maxLength={NAME_MAX}
           placeholder="예: 민지"
           value={name}
+          readOnly={sending}
           onChange={(e) => {
             setName(e.target.value);
             setTouchedName(true);
@@ -107,6 +116,7 @@ export default function PostForm({ onPost }: Props) {
           rows={3}
           placeholder="친구들에게 하고 싶은 말을 적어 줘"
           value={message}
+          readOnly={sending}
           onChange={(e) => {
             setMessage(e.target.value);
             setTouchedMessage(true);
@@ -128,7 +138,7 @@ export default function PostForm({ onPost }: Props) {
           {statusText}
         </p>
         <button type="submit" className={styles.button} disabled={!canSubmit}>
-          남기기
+          {sending ? "보내는 중…" : "남기기"}
         </button>
       </div>
     </form>
