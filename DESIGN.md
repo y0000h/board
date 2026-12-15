@@ -18,7 +18,7 @@
 | `--color-surface` | `#FFFDF7` | 카드, 글쓰기 상자 (갓 따른 우유) |
 | `--color-primary` | `#FFC93C` | [남기기] 버튼, 강조 (햇살 노랑) |
 | `--color-primary-strong` | `#F5A800` | 버튼에 마우스 올렸을 때, 눌렀을 때 |
-| `--color-primary-soft` | `#FFE9A8` | 입력 칸에 커서가 있을 때 테두리, 이름표 배경 |
+| `--color-primary-soft` | `#FFE9A8` | 입력 칸에 커서가 있을 때 바깥에 도는 빛, 이름표 배경 |
 | `--color-accent` | `#7CC6F2` | 작은 장식 (우유병 뚜껑 하늘색), 글 번호 점 |
 | `--color-text` | `#3B2A1A` | 본문 글자 (진한 갈색) |
 | `--color-text-muted` | `#7A6450` | 시각, 남은 글자 수, 안내 문구 |
@@ -26,6 +26,10 @@
 | `--color-shadow` | `#F0D27A` | 카드·버튼 아래 통통한 그림자 |
 | `--color-error` | `#C8412B` | 오류 문구, 글자 수 초과 |
 | `--color-success` | `#3E9A68` | "남겼어요!" 같은 성공 표시 |
+| `--color-field` | `#FFFFFF` | 입력 칸 바탕 |
+
+입력 칸에 커서가 있으면 테두리는 `--color-primary`, 바깥 빛은 `--color-primary-soft` 가 된다.
+(`--color-primary-soft` 를 테두리로 쓰면 흰 바탕에서 너무 흐려서 시안을 보고 바꿨다.)
 
 글자 대비(읽기 쉬운지) 확인:
 - 노랑 버튼 위 진한 갈색 글자 → 충분히 진함
@@ -62,6 +66,7 @@
 | `--border-width` | `2px` | 테두리 (두툼하게) |
 | `--shadow-pop` | `0 6px 0 var(--color-shadow)` | 카드·버튼 아래 통통한 그림자 (젤리 바닥) |
 | `--shadow-pop-pressed` | `0 2px 0 var(--color-shadow)` | 버튼을 눌렀을 때 (쑥 들어간 느낌) |
+| `--focus-ring` | `0 0 0 4px var(--color-primary-soft)` | 입력 칸에 커서가 있을 때 바깥 빛 |
 | `--gloss` | `linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 45%)` | 버튼 윗부분 반질반질한 광택 |
 
 ---
