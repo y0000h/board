@@ -26,3 +26,18 @@ Supabase 를 부르는 곳은 [lib/postsApi.ts](lib/postsApi.ts) 한 곳뿐이�
 | 보내기 전 | 앞뒤 공백 제거 + 글자 수 확인 | `PostForm` 이 `trim()` 후 `validateName`·`validateMessage` 통과해야 보냄 | ✅ |
 | 성공 뒤 | 화면이 GET 을 다시 부름 | `Guestbook` 이 `reloadKey` 를 올려 다시 불러옴 | ✅ |
 | 실패 | 불러오기 실패 / 보내기 실패 상태 | `loadState = "error"` / `result = "failed"` | ✅ |
+
+## 4-3 RLS 검사 ✅
+
+브라우저와 같은 공개 열쇠로 `npm run check:db` 를 돌려 11개 모두 기대대로 나왔다.
+
+| 시도 | 결과 |
+|------|------|
+| 읽기 | 200 됨 |
+| 고치기(update) · 지우기(delete) | 401 거절 (정책도 권한도 없음) |
+| 시각을 꾸며 쓰기 (`created_at` 보내기) | 401 거절 (`name`, `message` 두 칸만 쓰기 권한) |
+| 번호를 정해 쓰기 (`id` 보내기) | 400 거절 (`GENERATED ALWAYS`) |
+| 빈 이름 · 공백만 · 앞뒤 공백 · 21자 이름 · 빈 한마디 · 201자 한마디 | 400 거절 (check 규칙) |
+
+Supabase 자동 점검(advisors): 보안 경고 0개. 성능은 "아직 안 쓴 색인" 안내 1개뿐인데,
+최신순 정렬용 색인이라 글이 쌓이면 쓰이므로 그대로 둔다.
