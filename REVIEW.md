@@ -41,3 +41,12 @@ Supabase 를 부르는 곳은 [lib/postsApi.ts](lib/postsApi.ts) 한 곳뿐이�
 
 Supabase 자동 점검(advisors): 보안 경고 0개. 성능은 "아직 안 쓴 색인" 안내 1개뿐인데,
 최신순 정렬용 색인이라 글이 쌓이면 쓰이므로 그대로 둔다.
+
+## 4-4 제외 목록 검사 ✅
+
+`app`, `components`, `lib`, `scripts` 에서 로그인(`auth.`, `signIn`, `login`…), 댓글, 좋아요,
+관리자, 실시간(`realtime`, `.channel(`, `subscribe`), 고치기·지우기(`.update(`, `.delete(`) 흔적을 찾았다 → **0건**.
+
+- 페이지는 `app/page.tsx` 하나뿐 (관리자 화면 없음)
+- `lib/supabase.ts` 의 `auth: { persistSession: false }` 는 로그인 기능이 아니라,
+  로그인이 없으니 세션을 저장하지 말라는 설정이다.
