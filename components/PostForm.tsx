@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { MESSAGE_MAX, NAME_MAX } from "@/lib/posts";
+import { MESSAGE_MAX, NAME_MAX, validateMessage, validateName } from "@/lib/posts";
 import styles from "./PostForm.module.css";
 
 type Props = {
@@ -13,22 +13,35 @@ type Props = {
 export default function PostForm({ onPost }: Props) {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
+  // 칸을 한 번이라도 건드렸는지 (건드린 뒤에만 이유를 보여 준다)
+  const [touchedName, setTouchedName] = useState(false);
+  const [touchedMessage, setTouchedMessage] = useState(false);
+
+  const nameError = validateName(name);
+  const messageError = validateMessage(message);
+  const canSubmit = !nameError && !messageError;
+
+  const showNameError = touchedName && nameError !== null;
+  const showMessageError = touchedMessage && messageError !== null;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!canSubmit) return;
     try {
       // 앞뒤 공백을 빼고 보낸다
       await onPost(name.trim(), message.trim());
       // 성공하면 입력 칸을 비운다
       setName("");
       setMessage("");
+      setTouchedName(false);
+      setTouchedMessage(false);
     } catch {
-      // 실패하면 입력한 글을 그대로 둔다 (안내 문구는 묶음 3에서)
+      // 실패하면 입력한 글을 그대로 둔다
     }
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <div className={styles.field}>
         <div className={styles.labelRow}>
           <label htmlFor="post-name" className={styles.label}>
@@ -38,13 +51,24 @@ export default function PostForm({ onPost }: Props) {
         </div>
         <input
           id="post-name"
-          className={styles.input}
+          className={showNameError ? `${styles.input} ${styles.invalid}` : styles.input}
           type="text"
           maxLength={NAME_MAX}
           placeholder="예: 민지"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setName(e.target.value);
+            setTouchedName(true);
+          }}
+          onBlur={() => setTouchedName(true)}
+          aria-invalid={showNameError}
+          aria-describedby={showNameError ? "post-name-error" : undefined}
         />
+        {showNameError && (
+          <p id="post-name-error" className={styles.errorText}>
+            {nameError}
+          </p>
+        )}
       </div>
 
       <div className={styles.field}>
@@ -56,17 +80,33 @@ export default function PostForm({ onPost }: Props) {
         </div>
         <textarea
           id="post-message"
-          className={`${styles.input} ${styles.textarea}`}
+          className={
+            showMessageError
+              ? `${styles.input} ${styles.textarea} ${styles.invalid}`
+              : `${styles.input} ${styles.textarea}`
+          }
           maxLength={MESSAGE_MAX}
           rows={3}
           placeholder="친구들에게 하고 싶은 말을 적어 줘"
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            setTouchedMessage(true);
+          }}
+          onBlur={() => setTouchedMessage(true)}
+          aria-invalid={showMessageError}
+          aria-describedby={showMessageError ? "post-message-error" : undefined}
         />
+        {showMessageError && (
+          <p id="post-message-error" className={styles.errorText}>
+            {messageError}
+          </p>
+        )}
       </div>
 
       <div className={styles.actions}>
-        <button type="submit" className={styles.button}>
+        <p className={styles.hint}>{canSubmit ? "" : "이름과 한마디를 모두 써야 버튼이 눌려요"}</p>
+        <button type="submit" className={styles.button} disabled={!canSubmit}>
           남기기
         </button>
       </div>
