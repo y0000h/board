@@ -8,7 +8,8 @@ const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!url || !key) {
   throw new Error(
-    ".env.local 에 NEXT_PUBLIC_SUPABASE_URL 과 NEXT_PUBLIC_SUPABASE_ANON_KEY 를 넣어 주세요.",
+    "NEXT_PUBLIC_SUPABASE_URL 과 NEXT_PUBLIC_SUPABASE_ANON_KEY 가 없어요. " +
+      "내 컴퓨터에서는 .env.local 에, Vercel 에서는 Settings › Environment Variables 에 넣어 주세요.",
   );
 }
 
