@@ -74,6 +74,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: var(--leading-body);
+  word-break: keep-all; /* 한글 단어가 중간에서 끊기지 않게, 띄어쓰기에서 줄바꿈 */
   -webkit-font-smoothing: antialiased;
 }
 
