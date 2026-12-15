@@ -10,9 +10,18 @@
   font-size: var(--text-heading);
 }
 
+/* 글 개수: 흰 알약 배지 */
 .count {
-  font-size: var(--text-body);
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0 var(--space-3);
+  font-size: var(--text-small);
+  line-height: 1.8;
+  vertical-align: middle;
   color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
 }
 
 /* 불러오는 중 */
@@ -52,19 +61,53 @@
   gap: var(--space-4);
 }
 
-/* 젤리 카드: 마우스를 올리면 말랑하게 한 번 흔들린다 */
+/* 이름별 파스텔: 카드마다 --tone(바탕)·--tone-dot(점) 을 정한다 */
+.card[data-tone="yellow"] {
+  --tone: var(--tone-yellow);
+  --tone-dot: var(--tone-yellow-dot);
+}
+.card[data-tone="sky"] {
+  --tone: var(--tone-sky);
+  --tone-dot: var(--tone-sky-dot);
+}
+.card[data-tone="pink"] {
+  --tone: var(--tone-pink);
+  --tone-dot: var(--tone-pink-dot);
+}
+.card[data-tone="mint"] {
+  --tone: var(--tone-mint);
+  --tone-dot: var(--tone-mint-dot);
+}
+.card[data-tone="lilac"] {
+  --tone: var(--tone-lilac);
+  --tone-dot: var(--tone-lilac-dot);
+}
+
+/* 젤리 쪽지 카드: 번갈아 살짝 기울어 있고, 마우스를 올리면 펴지며 말랑하게 흔들린다 */
 .card {
+  --tone: var(--tone-yellow);
+  --tone-dot: var(--tone-yellow-dot);
   background: var(--color-surface);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-pop);
+  /* 왼쪽 안쪽에 이름표 색 띠 + 아래 통통한 그림자 */
+  box-shadow:
+    inset 4px 0 0 var(--tone),
+    var(--shadow-pop);
   padding: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  rotate: -0.4deg;
+  transition: rotate var(--duration-jelly) var(--ease-jelly);
+}
+
+.card:nth-child(even) {
+  rotate: 0.4deg;
 }
 
 .card:hover {
+  rotate: 0deg;
   animation: wobble var(--duration-jelly) var(--ease-jelly);
 }
 
@@ -88,7 +131,7 @@
   gap: var(--space-2);
   max-width: 100%;
   padding: var(--space-1) 14px var(--space-1) 10px;
-  background: var(--color-primary-soft);
+  background: var(--tone);
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
   font-size: var(--text-name);
@@ -100,7 +143,7 @@
   width: 8px;
   height: 8px;
   border-radius: var(--radius-pill);
-  background: var(--color-accent);
+  background: var(--tone-dot);
 }
 
 .time {
@@ -111,4 +154,11 @@
 .message {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* 휴대폰: 카드 안쪽 여백을 조금 줄인다 */
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-4);
+  }
 }

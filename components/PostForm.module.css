@@ -1,4 +1,5 @@
 .form {
+  position: relative;
   background: var(--color-surface);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
@@ -7,6 +8,22 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+
+/* 위 가운데 반투명 노랑 마스킹테이프 (벽에 붙인 쪽지 느낌) */
+.form::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: var(--color-primary);
+  opacity: 0.6;
+  border-radius: var(--space-1);
+  pointer-events: none;
 }
 
 .field {
@@ -97,4 +114,25 @@
 .failed {
   color: var(--color-error);
   font-weight: 500;
+}
+
+/* 휴대폰: 버튼은 폭을 꽉 채우고, 상태 문구는 버튼 아래로 */
+@media (max-width: 480px) {
+  .form {
+    padding: var(--space-4);
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .hint {
+    flex: none;
+    text-align: center;
+  }
 }

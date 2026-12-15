@@ -11,6 +11,16 @@ type Props = {
   newestIsNew?: boolean; // true 면 맨 위 카드가 톡 떨어지며 나타난다
 };
 
+// 이름표 파스텔 다섯 가지 (DESIGN.md 1-1)
+const TONES = ["yellow", "sky", "pink", "mint", "lilac"] as const;
+
+// 이름 글자로 색을 고른다 → 같은 이름은 늘 같은 색 (무작위 아님)
+function toneFor(name: string) {
+  let sum = 0;
+  for (const ch of name) sum += ch.codePointAt(0) ?? 0;
+  return TONES[sum % TONES.length];
+}
+
 // 글 목록: 받은 순서 그대로 카드로 보여 준다 (최신순 정렬은 Supabase 가 한다)
 export default function PostList({ posts, loadState, newestIsNew = false }: Props) {
   const ready = loadState === "ready";
@@ -51,6 +61,7 @@ export default function PostList({ posts, loadState, newestIsNew = false }: Prop
             <li
               key={post.id}
               className={newestIsNew && index === 0 ? `${styles.card} ${styles.new}` : styles.card}
+              data-tone={toneFor(post.name)}
             >
               <div className={styles.meta}>
                 <span className={styles.name}>
