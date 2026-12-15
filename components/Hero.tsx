@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { motion, useAnimate, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { amounts, dragRelease, durations, springs } from "@/lib/motionTokens";
 import JellyTitle from "./JellyTitle";
@@ -14,6 +14,22 @@ type Props = {
   pourKey: number; // 글을 남길 때마다 1씩 커짐 → 붓기를 다시 재생
 };
 
+// 마우스처럼 정밀하게 가리키는 기기인지 (휴대폰 손가락은 아님)
+// 휴대폰에서 끌기를 켜 두면 병·이름표 위에서 화면이 안 넘어가서, 마우스일 때만 끌기를 켠다
+const FINE_POINTER = "(pointer: fine)";
+function subscribePointer(onChange: () => void) {
+  const mq = window.matchMedia(FINE_POINTER);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+function useFinePointer() {
+  return useSyncExternalStore(
+    subscribePointer,
+    () => window.matchMedia(FINE_POINTER).matches,
+    () => false, // 서버에서 그릴 때는 끌기 끔
+  );
+}
+
 // 글쓰기 상자로 스르르 내려가서 이름 칸에 커서를 둔다
 function goWrite() {
   const name = document.getElementById("post-name");
@@ -24,6 +40,7 @@ function goWrite() {
 // 첫 화면: 우유병 · 물줄기 · 우유 글자 · 큰 숫자 (DESIGN.md 6장)
 export default function Hero({ count, pourKey }: Props) {
   const still = useReducedMotion() ?? false;
+  const canDrag = useFinePointer() && !still;
   const stageRef = useRef<HTMLDivElement>(null);
   const [squashRef, animate] = useAnimate<HTMLDivElement>();
 
@@ -107,12 +124,12 @@ export default function Hero({ count, pourKey }: Props) {
           ref={stageRef}
           className={styles.stage}
           style={{ rotate: tilt }}
-          drag={!still}
+          drag={canDrag}
           dragSnapToOrigin
           dragElastic={amounts.dragElastic}
           dragTransition={dragRelease}
           whileTap={still ? undefined : { scale: 0.96 }}
-          whileDrag={still ? undefined : { scale: 1.04 }}
+          whileDrag={{ scale: 1.04 }}
           data-cursor
           title="병을 잡아 흔들어 봐!"
         >
@@ -124,7 +141,7 @@ export default function Hero({ count, pourKey }: Props) {
         {/* 떠다니는 이름표: 끌면 따라오고, 놓으면 통 돌아감 */}
         <motion.p
           className={`${styles.tag} ${styles.tagOne}`}
-          drag={!still}
+          drag={canDrag}
           dragSnapToOrigin
           dragElastic={amounts.dragElastic}
           dragTransition={dragRelease}
@@ -138,7 +155,7 @@ export default function Hero({ count, pourKey }: Props) {
         </motion.p>
         <motion.p
           className={`${styles.tag} ${styles.tagTwo}`}
-          drag={!still}
+          drag={canDrag}
           dragSnapToOrigin
           dragElastic={amounts.dragElastic}
           dragTransition={dragRelease}

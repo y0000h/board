@@ -37,8 +37,8 @@ export default function Guestbook() {
   }, [reloadKey]);
 
   // POST: 저장한 뒤 목록을 다시 불러온다 (SPEC.md §3)
-  async function handlePost(name: string, message: string) {
-    await createPost(name, message);
+  async function handlePost(name: string, message: string, clientKey: string) {
+    await createPost(name, message, clientKey);
     setJustPosted(true);
     setPourKey((k) => k + 1);
     setReloadKey((k) => k + 1);

@@ -171,7 +171,6 @@
   height: var(--H);
   transform-origin: 50% 100%;
   cursor: grab;
-  touch-action: none; /* 휴대폰에서 병을 끌 때 화면이 같이 밀리지 않게 */
 }
 
 .stage:active {
@@ -199,7 +198,6 @@
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-soft);
   cursor: grab;
-  touch-action: none;
   /* 둥실둥실은 translate 로 (끌기는 transform 을 쓰므로 서로 부딪히지 않게) */
   animation: bob 3.6s ease-in-out infinite;
 }

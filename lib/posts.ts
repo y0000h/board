@@ -10,6 +10,18 @@ export type Post = {
 export const NAME_MAX = 20;
 export const MESSAGE_MAX = 200;
 
+// 번호표(uuid) 만들기 (SPEC.md §2 client_key)
+// crypto.randomUUID 는 https·localhost 에서만 되므로,
+// 휴대폰으로 http://192.168… 주소에 들어온 경우를 위해 getRandomValues 로도 만든다
+export function newClientKey(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40; // 버전 4
+  b[8] = (b[8] & 0x3f) | 0x80; // 변형 표시
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
 // 입력 검사: 문제가 있으면 "무엇이 문제고 어떻게 고치는지"를, 없으면 null 을 돌려준다
 // (앞뒤 공백을 뺀 길이로 센다 — 저장할 때도 공백을 빼고 보내기 때문)
 export function validateName(name: string): string | null {

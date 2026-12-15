@@ -32,6 +32,8 @@ const cases = [
   ["201자 한마디는 거절", "POST", "", { name: "민지", message: "나".repeat(201) }, "blocked"],
   ["시각을 꾸며 쓰기는 거절", "POST", "", { name: "민지", message: "x", created_at: "2000-01-01T00:00:00Z" }, "blocked"],
   ["번호를 정해 쓰기는 거절", "POST", "", { id: 999999, name: "민지", message: "x" }, "blocked"],
+  ["번호표(client_key) 읽기는 거절", "GET", "?select=client_key&limit=1", undefined, "blocked"],
+  ["번호표 모양이 틀리면 거절", "POST", "", { name: "민지", message: "x", client_key: "not-a-uuid" }, "blocked"],
   ["고치기(update)는 거절", "PATCH", "?id=gt.0", { message: "바꿔치기" }, "blocked"],
   ["지우기(delete)는 거절", "DELETE", "?id=gt.0", undefined, "blocked"],
 ];
