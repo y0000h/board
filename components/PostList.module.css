@@ -10,18 +10,19 @@
   font-size: var(--text-heading);
 }
 
-/* 글 개수: 흰 알약 배지 */
+/* 글 개수: 흰 알약 안에서 숫자가 굴러간다 */
 .count {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   margin-left: var(--space-1);
-  padding: 0 var(--space-3);
-  font-size: var(--text-small);
-  line-height: 1.8;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-name);
+  line-height: 1;
   vertical-align: middle;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-press);
 }
 
 /* 불러오는 중 */
@@ -93,8 +94,9 @@
   /* 왼쪽 안쪽에 이름표 색 띠 + 아래 통통한 그림자 */
   box-shadow:
     inset 4px 0 0 var(--tone),
-    var(--shadow-pop);
+    var(--shadow-soft);
   padding: var(--space-5);
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -114,6 +116,18 @@
 /* 방금 남긴 글: 위에서 톡 떨어지며 자리 잡기 */
 .new {
   animation: pour-in var(--duration-jelly) var(--ease-jelly);
+}
+
+/* 방금 남긴 글: 둘레에 우유 물결 고리가 한 번 퍼진다 */
+.new::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 3px solid var(--color-milk);
+  border-radius: calc(var(--radius-card) + 6px);
+  opacity: 0;
+  pointer-events: none;
+  animation: splash 800ms ease-out 250ms;
 }
 
 .meta {

@@ -7,7 +7,7 @@
   background: var(--color-surface);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-pop);
+  box-shadow: var(--shadow-soft);
 }
 
 .dialog[open] {

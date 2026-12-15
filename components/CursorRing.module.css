@@ -1,0 +1,19 @@
+/* 마우스 고리: 가운데가 마우스 끝에 오도록 절반만큼 당겨 둔다 */
+.ring {
+  position: fixed;
+  top: -22px;
+  left: -22px;
+  z-index: 100;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 손가락으로 쓰는 화면, "움직임 줄이기" 에서는 없음 */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .ring {
+    display: none;
+  }
+}

@@ -1,35 +1,35 @@
-/* 반질반질한 노랑 알약 버튼 ([남기기], [알겠어요] 같이 씀) */
+/* 진한 갈색 알약 버튼 ([남기기], [알겠어요] 같이 씀) */
 .button {
   min-height: 48px;
   padding: var(--space-3) var(--space-6);
   font-family: var(--font-display);
   font-size: var(--text-name);
-  color: var(--color-text);
-  background-color: var(--color-primary);
+  color: var(--color-on-ink);
+  background-color: var(--color-ink);
   background-image: var(--gloss);
-  border: var(--border-width) solid var(--color-primary-strong);
+  border: none;
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-pop);
+  box-shadow: var(--shadow-soft);
   cursor: pointer;
   transition:
-    transform var(--duration-quick),
-    box-shadow var(--duration-quick),
-    background-color var(--duration-quick);
+    transform var(--duration-quick) var(--ease-jelly),
+    box-shadow var(--duration-quick);
 }
 
+/* 마우스를 올리면 살짝 떠오른다 */
 .button:hover:not(:disabled) {
-  background-color: var(--color-primary-strong);
+  transform: translateY(-2px);
 }
 
-/* 누르면 4px 쑥 들어간다 */
+/* 누르면 쑥 내려가고 그림자가 줄어든다 */
 .button:active:not(:disabled) {
-  transform: translateY(4px);
-  box-shadow: var(--shadow-pop-pressed);
+  transform: translateY(2px) scale(0.98);
+  box-shadow: var(--shadow-press);
 }
 
 .button:focus-visible {
   outline: none;
-  box-shadow: var(--shadow-pop), var(--focus-ring);
+  box-shadow: var(--shadow-soft), 0 0 0 4px var(--color-primary);
 }
 
 /* 누를 수 없을 때 (보내는 중): 흐리게 */

@@ -1,0 +1,380 @@
+/*
+ * 첫 화면 (DESIGN.md 6장). 화면 폭을 가득 채운다.
+ * --W: 병 너비, --H: 병 높이, --base: 화면 아래에서 병 바닥까지 거리
+ */
+.hero {
+  --W: clamp(150px, 16vw, 220px);
+  --H: calc(var(--W) * 2.1);
+  --base: clamp(120px, 17vh, 160px);
+  position: relative;
+  width: 100%;
+  height: clamp(660px, 100svh, 900px);
+  overflow: hidden;
+}
+
+/* ---------- 왼쪽 위 · 오른쪽 위 글 ---------- */
+.intro {
+  position: absolute;
+  top: clamp(32px, 7vh, 72px);
+  left: clamp(20px, 5vw, 64px);
+  z-index: 6;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.05;
+  color: var(--color-ink);
+}
+
+.lead {
+  color: var(--color-text-muted);
+}
+
+.rules {
+  position: absolute;
+  top: clamp(32px, 7vh, 72px);
+  right: clamp(20px, 5vw, 64px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.rulesTitle {
+  font-size: var(--text-small);
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+}
+
+/* goldie 의 크기 고르기 알약처럼: 노란 유리 알약 안에 하나만 하얗게 */
+.ruleList {
+  list-style: none;
+  margin: 0;
+  padding: 5px;
+  display: flex;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  background: rgba(255, 245, 200, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-press);
+}
+
+.ruleList li {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+}
+
+.ruleList .ruleOn {
+  color: var(--color-ink);
+  background: var(--color-milk);
+  box-shadow: var(--shadow-press);
+}
+
+/* ---------- 가운데 장면 ---------- */
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* 물줄기: 위가 가늘고 아래가 굵은 흰 줄기, 안에서 반짝임이 아래로 흐른다 */
+.stream {
+  position: absolute;
+  top: -20px;
+  bottom: calc(var(--base) + 8px);
+  left: calc(50% + var(--W) * 0.16);
+  z-index: 0;
+  width: calc(var(--W) * 0.15);
+  transform-origin: 50% 0;
+  clip-path: polygon(38% 0, 62% 0, 92% 100%, 8% 100%);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0 40px,
+      rgba(255, 255, 255, 0.9) 40px 64px,
+      rgba(255, 255, 255, 0) 64px 110px
+    ),
+    linear-gradient(90deg, #ece2c6 0%, #ffffff 35%, #ffffff 65%, #e5d8b6 100%);
+  background-size:
+    100% 110px,
+    100% 100%;
+  animation: flow 0.9s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+}
+
+@keyframes flow {
+  to {
+    background-position:
+      0 110px,
+      0 0;
+  }
+}
+
+/* 아주 큰 우유 글자: 병 양옆 */
+.letters {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--base) + var(--H) * 0.14);
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  column-gap: calc(var(--W) * 1.05);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 12vw, 9rem);
+  line-height: 1;
+  user-select: none;
+}
+
+.letterWord {
+  filter: drop-shadow(0 3px 0 #e2d2a6) drop-shadow(0 5px 0 #c9ad6a)
+    drop-shadow(0 0 1px rgba(110, 70, 0, 0.55)) drop-shadow(0 22px 20px rgba(120, 75, 0, 0.4));
+}
+
+/* 물방울 왕관 · 소용돌이 (병 뒤, 병 앞) */
+.splashBack,
+.splashFront {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--base) - var(--W) * 0.34);
+  width: calc(var(--W) * 3.4);
+  translate: -50% 0;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(140, 90, 0, 0.25));
+}
+
+.splashBack {
+  z-index: 2;
+}
+
+.splashFront {
+  z-index: 4;
+}
+
+/* 병: 잡아서 끌 수 있다 */
+.stage {
+  position: absolute;
+  left: calc(50% - var(--W) / 2);
+  bottom: var(--base);
+  z-index: 3;
+  width: var(--W);
+  height: var(--H);
+  transform-origin: 50% 100%;
+  cursor: grab;
+  touch-action: none; /* 휴대폰에서 병을 끌 때 화면이 같이 밀리지 않게 */
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.squash {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+/* 떠다니는 이름표 (goldie 의 작은 알약 + 진한 동그라미) */
+.tag {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px var(--space-4) 5px 5px;
+  font-family: var(--font-display);
+  white-space: nowrap;
+  background: rgba(255, 245, 200, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+  cursor: grab;
+  touch-action: none;
+  /* 둥실둥실은 translate 로 (끌기는 transform 을 쓰므로 서로 부딪히지 않게) */
+  animation: bob 3.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 4px -10px;
+  }
+}
+
+.tagOne {
+  left: calc(50% + var(--W) * 0.62);
+  bottom: calc(var(--base) + var(--H) * 0.72);
+}
+
+.tagTwo {
+  right: calc(50% + var(--W) * 0.62);
+  bottom: calc(var(--base) + var(--H) * 0.02);
+  animation-delay: 1.4s;
+}
+
+.tagIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  background: var(--color-ink);
+  border-radius: 50%;
+}
+
+/* 병 아래 큰 숫자 (goldie 의 가격 자리) */
+.total {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(16px, 3vh, 32px);
+  z-index: 5;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.totalNumber {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 4.25rem);
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.totalUnit {
+  font-size: 0.55em;
+  margin-left: 0.08em;
+}
+
+.totalCaption {
+  font-size: var(--text-small);
+  letter-spacing: 0.18em;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 왼쪽 아래 버튼 ---------- */
+.actions {
+  position: absolute;
+  left: clamp(20px, 5vw, 64px);
+  bottom: clamp(24px, 5vh, 48px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.ctaMilk {
+  min-height: 52px;
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-display);
+  font-size: var(--text-name);
+  color: var(--color-ink);
+  background: var(--color-milk);
+  border: none;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform var(--duration-quick) var(--ease-jelly);
+}
+
+.ctaMilk:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.ctaMilk:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+.ctaMilk:focus-visible,
+.ctaLink:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.ctaLink {
+  font-family: var(--font-display);
+  font-size: var(--text-name);
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* ---------- 휴대폰 · 좁은 화면: 위에서 아래로 차례로 쌓기 ---------- */
+@media (max-width: 760px) {
+  .hero {
+    --W: 132px;
+    --base: 104px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6) var(--space-4) var(--space-5);
+    gap: var(--space-4);
+  }
+
+  .intro,
+  .rules,
+  .actions {
+    position: static;
+  }
+
+  .intro {
+    max-width: none;
+    align-items: center;
+    text-align: center;
+  }
+
+  .rules {
+    align-items: center;
+  }
+
+  .scene {
+    position: relative;
+    inset: auto;
+    height: calc(var(--H) + var(--base) + 150px);
+    margin: 0 calc(-1 * var(--space-4));
+  }
+
+  /* 좁은 화면: 우유 글자를 병 위에 한 줄로 */
+  .letters {
+    bottom: calc(var(--base) + var(--H) + 12px);
+    column-gap: 0.3em;
+    font-size: 13vw;
+  }
+
+  .tagOne {
+    left: auto;
+    right: var(--space-2);
+    bottom: calc(var(--base) + var(--H) * 0.62);
+  }
+
+  .tagTwo {
+    right: auto;
+    left: var(--space-2);
+    bottom: calc(var(--base) - 8px);
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .ctaMilk {
+    width: 100%;
+  }
+}

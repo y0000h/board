@@ -1,5 +1,8 @@
 import type { Post } from "@/lib/posts";
 import { formatTime } from "@/lib/formatTime";
+import { motion, useReducedMotion } from "motion/react";
+import { springs } from "@/lib/motionTokens";
+import Odometer from "./Odometer";
 import styles from "./PostList.module.css";
 
 // 목록 불러오기 상태
@@ -22,8 +25,13 @@ function toneFor(name: string) {
 }
 
 // 글 목록: 받은 순서 그대로 카드로 보여 준다 (최신순 정렬은 Supabase 가 한다)
-export default function PostList({ posts, loadState, newestIsNew = false }: Props) {
+export default function PostList({
+  posts,
+  loadState,
+  newestIsNew = false,
+}: Props) {
   const ready = loadState === "ready";
+  const still = useReducedMotion() ?? false;
 
   return (
     <section
@@ -32,7 +40,12 @@ export default function PostList({ posts, loadState, newestIsNew = false }: Prop
       aria-busy={loadState === "loading"}
     >
       <h2 id="post-list-title" className={styles.heading}>
-        남긴 한마디 {ready && <span className={styles.count}>{posts.length}개</span>}
+        남긴 한마디{" "}
+        {ready && (
+          <span className={styles.count}>
+            <Odometer value={posts.length} />개
+          </span>
+        )}
       </h2>
 
       {loadState === "loading" && (
@@ -50,31 +63,40 @@ export default function PostList({ posts, loadState, newestIsNew = false }: Prop
       {ready && posts.length === 0 && (
         <p className={styles.empty}>
           아직 아무도 안 남겼어요.
-          <br />
-          첫 번째 한마디를 남겨 볼까요? 🙌
+          <br />첫 번째 한마디를 남겨 볼까요? 🙌
         </p>
       )}
 
       {ready && posts.length > 0 && (
         <ul className={styles.list}>
-          {posts.map((post, index) => (
-            <li
-              key={post.id}
-              className={newestIsNew && index === 0 ? `${styles.card} ${styles.new}` : styles.card}
-              data-tone={toneFor(post.name)}
-            >
-              <div className={styles.meta}>
-                <span className={styles.name}>
-                  <span className={styles.dot} aria-hidden="true" />
-                  {post.name}
-                </span>
-                <time className={styles.time} dateTime={post.created_at}>
-                  {formatTime(post.created_at)}
-                </time>
-              </div>
-              <p className={styles.message}>{post.message}</p>
-            </li>
-          ))}
+          {posts.map((post, index) => {
+            const isNew = newestIsNew && index === 0;
+            return (
+              // 스크롤해서 화면에 들어오면 아래에서 통 튀어 오른다 (방금 남긴 글은 위에서 떨어지므로 제외)
+              <motion.li
+                key={post.id}
+                className={isNew ? `${styles.card} ${styles.new}` : styles.card}
+                data-tone={toneFor(post.name)}
+                initial={
+                  still || isNew ? false : { opacity: 0, y: 48, scale: 0.94 }
+                }
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={springs.bouncy}
+              >
+                <div className={styles.meta}>
+                  <span className={styles.name}>
+                    <span className={styles.dot} aria-hidden="true" />
+                    {post.name}
+                  </span>
+                  <time className={styles.time} dateTime={post.created_at}>
+                    {formatTime(post.created_at)}
+                  </time>
+                </div>
+                <p className={styles.message}>{post.message}</p>
+              </motion.li>
+            );
+          })}
         </ul>
       )}
     </section>

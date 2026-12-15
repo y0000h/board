@@ -3,8 +3,11 @@
 import { useEffect, useState } from "react";
 import type { Post } from "@/lib/posts";
 import { createPost, fetchPosts } from "@/lib/postsApi";
+import CursorRing from "./CursorRing";
+import Hero from "./Hero";
 import PostForm from "./PostForm";
 import PostList, { type LoadState } from "./PostList";
+import styles from "./Guestbook.module.css";
 
 // 방명록 본체: 브라우저에서 Supabase 로 글을 읽고 쓴다
 export default function Guestbook() {
@@ -12,6 +15,7 @@ export default function Guestbook() {
   const [loadState, setLoadState] = useState<LoadState>("loading");
   const [reloadKey, setReloadKey] = useState(0); // 값이 바뀌면 목록을 다시 불러온다
   const [justPosted, setJustPosted] = useState(false); // 방금 내가 남겼는지 (새 카드 움직임용)
+  const [pourKey, setPourKey] = useState(0); // 남길 때마다 1씩 → 첫 화면 붓기 다시 재생
 
   // GET: 최신순 목록 불러오기
   // 다시 불러오는 동안에는 지금 목록을 그대로 보여 준다 (깜빡임 방지)
@@ -36,13 +40,18 @@ export default function Guestbook() {
   async function handlePost(name: string, message: string) {
     await createPost(name, message);
     setJustPosted(true);
+    setPourKey((k) => k + 1);
     setReloadKey((k) => k + 1);
   }
 
   return (
     <>
-      <PostForm onPost={handlePost} />
-      <PostList posts={posts} loadState={loadState} newestIsNew={justPosted} />
+      <CursorRing />
+      <Hero count={loadState === "ready" ? posts.length : null} pourKey={pourKey} />
+      <div className={styles.column}>
+        <PostForm onPost={handlePost} />
+        <PostList posts={posts} loadState={loadState} newestIsNew={justPosted} />
+      </div>
     </>
   );
 }

@@ -1,0 +1,29 @@
+.odometer {
+  display: inline-flex;
+}
+
+.digits {
+  display: inline-flex;
+}
+
+/* 숫자 한 칸만 보이는 창 */
+.window {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+}
+
+/* 0~9 가 세로로 놓인 띠: 위아래로 굴러간다 */
+.reel {
+  display: flex;
+  flex-direction: column;
+  transition: translate var(--duration-roll) var(--ease-jelly);
+}
+
+.digit {
+  display: block;
+  height: 1em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
