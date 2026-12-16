@@ -1,0 +1,31 @@
+# 깃허브에 올릴 때마다 저절로 도는 검사 (재료 설치 → 테스트 → 빌드)
+name: 검사
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 받아 오기
+        uses: actions/checkout@v7
+
+      - name: Node 준비
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 재료 설치
+        run: npm ci
+
+      - name: 테스트 (글자 수 약속)
+        run: npm test
+
+      - name: 빌드
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
