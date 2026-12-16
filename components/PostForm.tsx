@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { MESSAGE_MAX, NAME_MAX, newClientKey, validateMessage, validateName } from "@/lib/posts";
+import { MESSAGE_MAX, NAME_MAX, counterText, newClientKey, validateMessage, validateName } from "@/lib/posts";
 import { TimeoutError } from "@/lib/postsApi";
 import AlertDialog from "./AlertDialog";
 import buttonStyles from "./PillButton.module.css";
@@ -11,12 +11,6 @@ type Props = {
   // 저장을 맡는 함수. 실패하면 오류를 던진다.
   onPost: (name: string, message: string, clientKey: string) => Promise<void>;
 };
-
-// 남은 글자 수 문구: 넘으면 "○자 넘었어요"
-function counterText(length: number, max: number) {
-  const left = max - length;
-  return left >= 0 ? `${left}자 남음` : `${-left}자 넘었어요`;
-}
 
 // 이름과 한마디를 쓰는 상자
 export default function PostForm({ onPost }: Props) {

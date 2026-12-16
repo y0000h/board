@@ -22,6 +22,12 @@ export function newClientKey(): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
+// 남은 글자 수 문구: 넘으면 "○자 넘었어요" (SPEC.md §1-2)
+export function counterText(length: number, max: number): string {
+  const left = max - length;
+  return left >= 0 ? `${left}자 남음` : `${-left}자 넘었어요`;
+}
+
 // 입력 검사: 문제가 있으면 "무엇이 문제고 어떻게 고치는지"를, 없으면 null 을 돌려준다
 // (앞뒤 공백을 뺀 길이로 센다 — 저장할 때도 공백을 빼고 보내기 때문)
 export function validateName(name: string): string | null {
